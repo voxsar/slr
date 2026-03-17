@@ -1,4 +1,4 @@
-import { Facebook, Twitter, Instagram, Linkedin, Mail } from 'lucide-react';
+import { Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -41,6 +41,7 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
               <li><a href="#home" className="hover:text-amber-400 transition-colors">Home</a></li>
+              <li><a href="#gallery" className="hover:text-orange-400 transition-colors">Gallery</a></li>
               <li><a href="#about" className="hover:text-emerald-400 transition-colors">About Us</a></li>
               <li><a href="#projects" className="hover:text-orange-400 transition-colors">Projects</a></li>
               <li><a href="#contact" className="hover:text-amber-400 transition-colors">Contact</a></li>

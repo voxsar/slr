@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
-import { supabase, ContactSubmission } from '../lib/supabase';
+import {
+  ContactSubmission,
+  isSupabaseConfigured,
+  supabase,
+} from '../lib/supabase';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState<ContactSubmission>({
@@ -9,10 +13,16 @@ export default function ContactForm() {
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error' | 'unavailable'>('idle');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!isSupabaseConfigured || !supabase) {
+      setSubmitStatus('unavailable');
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
@@ -160,12 +170,24 @@ export default function ContactForm() {
                 </div>
               )}
 
+              {submitStatus === 'unavailable' && (
+                <div className="bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-lg">
+                  Contact form submissions are temporarily unavailable until the Supabase environment variables are configured.
+                </div>
+              )}
+
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !isSupabaseConfigured}
                 className="w-full bg-gradient-to-r from-amber-600 via-orange-600 to-red-600 hover:from-amber-700 hover:via-orange-700 hover:to-red-700 text-white px-8 py-4 rounded-full font-semibold transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
               >
-                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                <span>
+                  {!isSupabaseConfigured
+                    ? 'Form Unavailable'
+                    : isSubmitting
+                      ? 'Sending...'
+                      : 'Send Message'}
+                </span>
                 <Send size={20} />
               </button>
             </form>

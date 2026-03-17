@@ -35,18 +35,18 @@ export default function InstagramFeed() {
   ];
 
   return (
-    <section className="py-20 bg-white border-t border-gray-100">
+    <section id="gallery" className="py-20 bg-white border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <div className="inline-flex items-center justify-center space-x-2 mb-4">
             <Instagram className="text-amber-700" size={32} />
-            <span className="text-amber-700 font-semibold text-sm uppercase tracking-wide">Social Gallery</span>
+            <span className="text-amber-700 font-semibold text-sm uppercase tracking-wide">Gallery</span>
           </div>
           <h2 className="text-4xl font-bold text-gray-900 mb-4">
-            Our Community in Action
+            Gallery From the Community
           </h2>
-          <p className="text-gray-600">
-            Follow our journey as we build bridges and foster unity
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            A visual look at the people, programmes, and community moments behind the movement.
           </p>
         </div>
 

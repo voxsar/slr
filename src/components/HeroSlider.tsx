@@ -1,6 +1,11 @@
 import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { supabase, SliderImage } from '../lib/supabase';
+import {
+  fallbackSlides,
+  isSupabaseConfigured,
+  supabase,
+  SliderImage,
+} from '../lib/supabase';
 
 export default function HeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -8,10 +13,22 @@ export default function HeroSlider() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) {
+      setSlides(fallbackSlides);
+      setIsLoading(false);
+      return;
+    }
+
     fetchSlides();
   }, []);
 
   const fetchSlides = async () => {
+    if (!supabase) {
+      setSlides(fallbackSlides);
+      setIsLoading(false);
+      return;
+    }
+
     const { data, error } = await supabase
       .from('slider_images')
       .select('*')
@@ -19,6 +36,8 @@ export default function HeroSlider() {
 
     if (data && !error) {
       setSlides(data);
+    } else {
+      setSlides(fallbackSlides);
     }
     setIsLoading(false);
   };
@@ -71,7 +90,7 @@ export default function HeroSlider() {
 
           <div className="absolute inset-0 flex items-center">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-              <div className="max-w-2xl">
+              <div className="max-w-2xl pr-14 sm:pr-0">
                 <h2 className="text-5xl md:text-6xl font-bold text-white mb-4 leading-tight">
                   {slide.title}
                 </h2>
@@ -94,16 +113,18 @@ export default function HeroSlider() {
 
       <button
         onClick={prevSlide}
-        className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white p-3 rounded-full transition-colors"
+        aria-label="Show previous slide"
+        className="absolute left-2 sm:left-4 top-1/2 z-10 -translate-y-1/2 text-white/30 hover:text-white/70 transition-colors"
       >
-        <ChevronLeft size={24} />
+        <ChevronLeft className="h-8 w-8 sm:h-10 sm:w-10" strokeWidth={1.75} />
       </button>
 
       <button
         onClick={nextSlide}
-        className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white p-3 rounded-full transition-colors"
+        aria-label="Show next slide"
+        className="absolute right-2 sm:right-4 top-1/2 z-10 -translate-y-1/2 text-white/30 hover:text-white/70 transition-colors"
       >
-        <ChevronRight size={24} />
+        <ChevronRight className="h-8 w-8 sm:h-10 sm:w-10" strokeWidth={1.75} />
       </button>
 
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex space-x-3">

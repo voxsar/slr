@@ -31,6 +31,7 @@ export default function Navigation() {
           <div className="hidden md:flex space-x-8">
             <button onClick={() => scrollToSection('home')} className="text-gray-700 hover:text-amber-700 transition-colors font-medium">Home</button>
             <button onClick={() => scrollToSection('featured')} className="text-gray-700 hover:text-orange-600 transition-colors font-medium">Featured</button>
+            <button onClick={() => scrollToSection('gallery')} className="text-gray-700 hover:text-orange-600 transition-colors font-medium">Gallery</button>
             <button onClick={() => scrollToSection('projects')} className="text-gray-700 hover:text-emerald-700 transition-colors font-medium">Projects</button>
             <button onClick={() => scrollToSection('about')} className="text-gray-700 hover:text-amber-700 transition-colors font-medium">About</button>
             <button onClick={() => scrollToSection('contact')} className="text-gray-700 hover:text-orange-600 transition-colors font-medium">Contact</button>
@@ -47,6 +48,7 @@ export default function Navigation() {
           <div className="px-4 py-4 space-y-2">
             <button onClick={() => scrollToSection('home')} className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-orange-50 rounded-lg transition-colors font-medium">Home</button>
             <button onClick={() => scrollToSection('featured')} className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-green-50 rounded-lg transition-colors font-medium">Featured</button>
+            <button onClick={() => scrollToSection('gallery')} className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-orange-50 rounded-lg transition-colors font-medium">Gallery</button>
             <button onClick={() => scrollToSection('projects')} className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-green-50 rounded-lg transition-colors font-medium">Projects</button>
             <button onClick={() => scrollToSection('about')} className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-amber-50 rounded-lg transition-colors font-medium">About</button>
             <button onClick={() => scrollToSection('contact')} className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-orange-50 rounded-lg transition-colors font-medium">Contact</button>

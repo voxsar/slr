@@ -1,16 +1,33 @@
 import { useState, useEffect } from 'react';
-import { MapPin, Calendar, Tag } from 'lucide-react';
-import { supabase, Project } from '../lib/supabase';
+import { MapPin, Calendar } from 'lucide-react';
+import {
+  fallbackFeaturedProject,
+  isSupabaseConfigured,
+  Project,
+  supabase,
+} from '../lib/supabase';
 
 export default function FeaturedProject() {
   const [project, setProject] = useState<Project | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) {
+      setProject(fallbackFeaturedProject);
+      setIsLoading(false);
+      return;
+    }
+
     fetchFeaturedProject();
   }, []);
 
   const fetchFeaturedProject = async () => {
+    if (!supabase) {
+      setProject(fallbackFeaturedProject);
+      setIsLoading(false);
+      return;
+    }
+
     const { data, error } = await supabase
       .from('projects')
       .select('*')
@@ -19,6 +36,8 @@ export default function FeaturedProject() {
 
     if (data && !error) {
       setProject(data);
+    } else {
+      setProject(fallbackFeaturedProject);
     }
     setIsLoading(false);
   };

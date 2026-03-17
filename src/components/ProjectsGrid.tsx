@@ -1,16 +1,33 @@
 import { useState, useEffect } from 'react';
-import { MapPin, Calendar, Tag } from 'lucide-react';
-import { supabase, Project } from '../lib/supabase';
+import { MapPin, Calendar } from 'lucide-react';
+import {
+  fallbackProjects,
+  isSupabaseConfigured,
+  Project,
+  supabase,
+} from '../lib/supabase';
 
 export default function ProjectsGrid() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) {
+      setProjects(fallbackProjects);
+      setIsLoading(false);
+      return;
+    }
+
     fetchProjects();
   }, []);
 
   const fetchProjects = async () => {
+    if (!supabase) {
+      setProjects(fallbackProjects);
+      setIsLoading(false);
+      return;
+    }
+
     const { data, error } = await supabase
       .from('projects')
       .select('*')
@@ -19,6 +36,8 @@ export default function ProjectsGrid() {
 
     if (data && !error) {
       setProjects(data);
+    } else {
+      setProjects(fallbackProjects);
     }
     setIsLoading(false);
   };
